@@ -1,0 +1,269 @@
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 font-sans">
+  <header class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-slate-800">مولّد الفواتير وعروض الأسعار</h1>
+    <p class="text-lg text-slate-600 mt-2">أنشئ مستندات احترافية بسهولة</p>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    
+    <!-- Controls Panel -->
+    <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-slate-200 h-fit">
+      <h2 class="text-2xl font-bold text-slate-700 mb-6 border-b pb-4">إعدادات المستند</h2>
+      
+      <!-- Document Type -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-slate-700 mb-2">نوع المستند</label>
+        <div class="flex gap-4">
+          <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer flex-1 justify-center" [class.border-blue-500]="documentType() === 'invoice'" [class.bg-blue-50]="documentType() === 'invoice'">
+            <input type="radio" name="docType" [checked]="documentType() === 'invoice'" (change)="documentType.set('invoice')" class="hidden">
+            <span class="text-slate-800">فاتورة</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer flex-1 justify-center" [class.border-blue-500]="documentType() === 'quote'" [class.bg-blue-50]="documentType() === 'quote'">
+            <input type="radio" name="docType" [checked]="documentType() === 'quote'" (change)="documentType.set('quote')" class="hidden">
+            <span class="text-slate-800">عرض سعر</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Company Info -->
+      <fieldset class="mb-4 border-t pt-4">
+        <legend class="text-lg font-bold text-slate-700 mb-2">معلومات شركتك</legend>
+        <div class="space-y-3">
+            <input placeholder="اسم الشركة" type="text" [value]="companyName()" (input)="companyName.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <input placeholder="وصف الشركة" type="text" [value]="companySubTitle()" (input)="companySubTitle.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <input placeholder="هاتف الشركة" type="text" [value]="companyPhone()" (input)="companyPhone.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <input placeholder="بريد الشركة الإلكتروني" type="email" [value]="companyEmail()" (input)="companyEmail.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <input placeholder="موقع الشركة الإلكتروني" type="text" [value]="companyWebsite()" (input)="companyWebsite.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <input placeholder="عنوان الشركة" type="text" [value]="companyAddress()" (input)="companyAddress.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <div>
+              <label for="companyLogo" class="block text-sm font-medium text-slate-700 mb-1">شعار الشركة</label>
+              <input id="companyLogo" type="file" (change)="handleLogoUpload($event)" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+        </div>
+      </fieldset>
+
+       <!-- Client Info -->
+      <fieldset class="mb-4 border-t pt-4">
+        <legend class="text-lg font-bold text-slate-700 mb-2">معلومات العميل</legend>
+         <div class="space-y-3">
+          <input placeholder="اسم العميل" type="text" [value]="clientName()" (input)="clientName.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="اسم شركة العميل" type="text" [value]="clientCompany()" (input)="clientCompany.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="هاتف العميل" type="text" [value]="clientPhone()" (input)="clientPhone.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="بريد العميل الإلكتروني" type="text" [value]="clientEmail()" (input)="clientEmail.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </fieldset>
+
+      <!-- Document Details -->
+      <fieldset class="mb-4 border-t pt-4">
+        <legend class="text-lg font-bold text-slate-700 mb-2">تفاصيل المستند</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input placeholder="رقم الفاتورة" type="text" [value]="docNumber()" (input)="docNumber.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="رقم الحساب" type="text" [value]="accountNumber()" (input)="accountNumber.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <div>
+            <label class="block text-xs font-medium text-slate-500">تاريخ الإصدار</label>
+            <input type="date" [value]="issueDate()" (input)="issueDate.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-500">تاريخ الاستحقاق</label>
+            <input type="date" [value]="dueDate()" (input)="dueDate.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Items -->
+      <div class="mb-6 border-t pt-4">
+        <h3 class="text-lg font-bold text-slate-700 mb-4">البنود</h3>
+        @for (item of items(); track $index) {
+          <div class="grid grid-cols-12 gap-2 mb-3 p-3 bg-slate-50 rounded-lg border">
+            <input type="text" placeholder="وصف البند" [value]="item.description" (input)="updateItem($index, 'description', $any($event.target).value)" class="col-span-12 md:col-span-5 px-3 py-2 border border-slate-300 rounded-md text-sm">
+            <input type="number" placeholder="الكمية" [value]="item.quantity" (input)="updateItem($index, 'quantity', $any($event.target).value)" class="col-span-6 md:col-span-2 px-3 py-2 border border-slate-300 rounded-md text-sm">
+            <input type="number" placeholder="السعر" [value]="item.price" (input)="updateItem($index, 'price', $any($event.target).value)" class="col-span-6 md:col-span-2 px-3 py-2 border border-slate-300 rounded-md text-sm">
+            <div class="col-span-10 md:col-span-2 flex items-center justify-center bg-slate-100 rounded-md text-sm text-slate-800">{{ item.total.toFixed(2) }}</div>
+            <button (click)="removeItem($index)" class="col-span-2 md:col-span-1 flex items-center justify-center bg-red-100 text-red-600 hover:bg-red-200 rounded-md transition-colors">
+              <svg xmlns="http://www.w.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd" /></svg>
+            </button>
+          </div>
+        }
+        <button (click)="addItem()" class="w-full mt-2 px-4 py-2 border border-dashed border-slate-400 text-slate-600 rounded-md hover:bg-slate-100 transition-colors">إضافة بند جديد</button>
+      </div>
+      
+      <!-- Financials & Footer -->
+      <fieldset class="mb-4 border-t pt-4">
+        <legend class="text-lg font-bold text-slate-700 mb-2">البيانات الختامية</legend>
+        <div class="grid grid-cols-2 gap-4 mb-3">
+          <input placeholder="نسبة الضريبة (%)" type="number" [value]="taxRate()" (input)="taxRate.set(+$any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="نسبة الخصم (%)" type="number" [value]="discountRate()" (input)="discountRate.set(+$any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div class="space-y-3 mb-3">
+          <h4 class="text-md font-semibold text-slate-600 mt-4">بيانات الدفع</h4>
+          <input placeholder="طريقة الدفع" type="text" [value]="paymentMethod()" (input)="paymentMethod.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="رقم الحساب" type="text" [value]="paymentAccountNumber()" (input)="paymentAccountNumber.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="سويفت" type="text" [value]="paymentSwift()" (input)="paymentSwift.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          <input placeholder="باي بال" type="text" [value]="paymentPaypal()" (input)="paymentPaypal.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div class="space-y-3 mb-3">
+          <h4 class="text-md font-semibold text-slate-600 mt-4">التوقيع</h4>
+           <input placeholder="اسم الموقع" type="text" [value]="signerName()" (input)="signerName.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+           <input placeholder="منصب الموقع" type="text" [value]="signerTitle()" (input)="signerTitle.set($any($event.target).value)" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <textarea placeholder="الشروط والأحكام" [value]="terms()" (input)="terms.set($any($event.target).value)" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+      </fieldset>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="lg:col-span-3">
+        <div id="invoice-wrapper" class="sticky top-8">
+            <div id="invoice-content" class="bg-white shadow-2xl" style="width: 210mm; min-height: 297mm; margin: auto; position: relative; overflow: hidden;">
+                <!-- Header Shapes -->
+                <div class="absolute top-0 left-0 w-full h-40">
+                    <div class="absolute top-0 right-0 h-full w-2/3 bg-blue-50" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);"></div>
+                    <div class="absolute top-0 left-0 h-full w-1/2 bg-blue-700" style="clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);"></div>
+                </div>
+
+                <div class="relative p-10">
+                    <header class="flex justify-between items-center text-white">
+                        <div class="z-10 w-1/2 text-left pl-8 pt-2">
+                           <h2 class="text-5xl font-bold uppercase">{{ documentTitle() }}</h2>
+                        </div>
+                        <div class="flex items-center gap-4 w-1/2 justify-end">
+                            <div>
+                                <h1 class="text-2xl font-bold text-slate-800 text-right">{{ companyName() }}</h1>
+                                <p class="text-slate-500 text-sm text-right">{{ companySubTitle() }}</p>
+                            </div>
+                            @if(companyLogo()){
+                                <img [src]="companyLogo()" alt="Company Logo" class="w-16 h-16 object-contain bg-white p-1 rounded-md">
+                            } @else {
+                               <div class="w-16 h-16 bg-slate-100 rounded-md flex items-center justify-center text-slate-400 text-sm">شعار</div>
+                            }
+                        </div>
+                    </header>
+
+                    <section class="flex justify-between mt-16">
+                        <div class="w-1/2">
+                            <h3 class="font-bold text-slate-500 text-sm">فاتورة إلى:</h3>
+                            <p class="text-slate-800 font-bold text-lg">{{ clientName() }}</p>
+                            <p class="text-slate-600">{{ clientCompany() }}</p>
+                            <p class="text-slate-600">هاتف: {{ clientPhone() }}</p>
+                            <p class="text-slate-600">بريد: {{ clientEmail() }}</p>
+                        </div>
+                        <div class="w-1/2 text-left">
+                            <div class="bg-slate-50 p-4 rounded-lg">
+                               <div class="flex justify-between items-center mb-2">
+                                 <span class="text-slate-500 text-sm">رقم الفاتورة:</span>
+                                 <span class="text-slate-800 font-bold">{{ docNumber() }}</span>
+                               </div>
+                               <div class="flex justify-between items-center mb-2">
+                                 <span class="text-slate-500 text-sm">رقم الحساب:</span>
+                                 <span class="text-slate-800 font-bold">{{ accountNumber() }}</span>
+                               </div>
+                               <div class="flex justify-between items-center">
+                                 <span class="text-slate-500 text-sm">تاريخ الإصدار:</span>
+                                 <span class="text-slate-800 font-bold">{{ issueDate() }}</span>
+                               </div>
+                            </div>
+                        </div>
+                    </section>
+        
+                    <section class="mt-8">
+                        <table class="w-full text-right">
+                            <thead class="bg-blue-700 text-white">
+                                <tr>
+                                    <th class="p-3 font-bold w-1/2 text-right">وصف البند</th>
+                                    <th class="p-3 font-bold text-center">الكمية</th>
+                                    <th class="p-3 font-bold text-center">سعر الوحدة</th>
+                                    <th class="p-3 font-bold text-left">الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (item of items(); track $index) {
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-3 text-slate-800 font-semibold align-top">{{ item.description }}</td>
+                                    <td class="p-3 text-slate-700 text-center align-top">{{ item.quantity }}</td>
+                                    <td class="p-3 text-slate-700 text-center align-top">{{ item.price.toFixed(2) }}</td>
+                                    <td class="p-3 text-slate-700 text-left font-semibold align-top">{{ item.total.toFixed(2) }}</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </section>
+        
+                    <section class="flex justify-between mt-8">
+                      <div class="w-1/2">
+                        <h4 class="font-bold text-slate-800 mb-2">طريقة الدفع:</h4>
+                        <div class="text-slate-600 text-sm space-y-1">
+                          <p><span class="font-semibold">{{ paymentMethod() }}:</span> {{ paymentAccountNumber() }}</p>
+                          <p><span class="font-semibold">سويفت:</span> {{ paymentSwift() }}</p>
+                          <p><span class="font-semibold">باي بال:</span> {{ paymentPaypal() }}</p>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mt-4 mb-2">الشروط والأحكام:</h4>
+                        <p class="text-slate-600 text-xs whitespace-pre-line">{{ terms() }}</p>
+                        <p class="font-bold text-slate-800 mt-6">شكراً لتعاملكم معنا!</p>
+                      </div>
+                      <div class="w-2/5">
+                            <div class="flex justify-between p-2">
+                                <span class="font-semibold text-slate-600">المجموع الفرعي:</span>
+                                <span class="text-slate-800 font-semibold">{{ subtotal().toFixed(2) }}</span>
+                            </div>
+                            <div class="flex justify-between p-2">
+                                <span class="font-semibold text-slate-600">الضريبة ({{ taxRate() }}%):</span>
+                                <span class="text-slate-800 font-semibold">{{ taxAmount().toFixed(2) }}</span>
+                            </div>
+                            <div class="flex justify-between p-2 border-b-2 border-slate-200">
+                                <span class="font-semibold text-slate-600">الخصم ({{ discountRate() }}%):</span>
+                                <span class="text-slate-800 font-semibold">{{ discountAmount().toFixed(2) }}</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 mt-2 bg-blue-700 text-white rounded-lg">
+                                <span class="font-bold text-xl">المجموع الكلي:</span>
+                                <span class="font-bold text-xl">{{ total().toFixed(2) }}</span>
+                            </div>
+                            <div class="mt-16 text-center">
+                              <p class="text-slate-800 font-bold mb-1">........................................</p>
+                              <p class="text-slate-800 font-bold">{{ signerName() }}</p>
+                              <p class="text-slate-500 text-sm">{{ signerTitle() }}</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                 <!-- Footer -->
+                <div class="absolute bottom-0 left-0 w-full h-20">
+                   <div class="absolute bottom-0 left-0 h-full w-full bg-blue-50" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%); transform: scaleX(-1);"></div>
+                   <div class="absolute bottom-0 right-0 h-full w-1/2 bg-blue-700" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scaleX(-1); clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%)"></div>
+                   <div class="absolute bottom-4 left-0 w-full flex justify-center items-center gap-6 z-10">
+                        @if(companyPhone()) {
+                        <div class="flex items-center gap-2 text-blue-700">
+                            <svg xmlns="http://www.w.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            <span class="text-sm font-semibold">{{ companyPhone() }}</span>
+                        </div>
+                        }
+                        @if(companyWebsite()) {
+                        <div class="flex items-center gap-2 text-blue-700">
+                           <svg xmlns="http://www.w.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9M3 12a9 9 0 019-9m-9 9a9 9 0 009 9m-9-9h18" /></svg>
+                            <span class="text-sm font-semibold">{{ companyWebsite() }}</span>
+                        </div>
+                        }
+                        @if(companyAddress()) {
+                        <div class="flex items-center gap-2 text-blue-700">
+                            <svg xmlns="http://www.w.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <span class="text-sm font-semibold">{{ companyAddress() }}</span>
+                        </div>
+                        }
+                   </div>
+                </div>
+            </div>
+            
+            <button (click)="generatePdf()" [disabled]="isGenerating()" class="w-full mt-6 bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300 disabled:bg-slate-400 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+              @if(isGenerating()) {
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>جاري الإنشاء...</span>
+              } @else {
+                <span>إنشاء وتنزيل PDF</span>
+              }
+            </button>
+        </div>
+    </div>
+  </div>
+</div>

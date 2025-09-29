@@ -1,0 +1,5 @@
+{
+  "name": "Arabic Invoice Generator",
+  "description": "A simple application to create and download invoices and quotes in Arabic as PDF files. Users can add a company name and logo for customization.",
+  "requestFramePermissions": []
+}
